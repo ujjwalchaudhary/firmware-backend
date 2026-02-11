@@ -3,10 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 
-app.use(cors({
-  origin: '*', // We'll restrict this later
-  credentials: true
-}));
+const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors());
@@ -150,7 +147,7 @@ app.get('/api/firmware/download/:filename', (req, res) => {
   console.log(`📥 Download requested: ${filename}`);
  
   // For demo: send dummy data
-  const dummyData = Buffer.alloc(1024 * 1024, 'FIRMWARE_DATA'); // 1MB dummy file
+  const dummyData = Buffer.alloc(1024 * 1024, 'FIRMWARE_DATA');
  
   res.setHeader('Content-Type', 'application/octet-stream');
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
@@ -158,7 +155,7 @@ app.get('/api/firmware/download/:filename', (req, res) => {
  
   // Simulate slow download
   let offset = 0;
-  const chunkSize = 1024 * 100; // 100KB chunks
+  const chunkSize = 1024 * 100;
  
   const interval = setInterval(() => {
     if (offset >= dummyData.length) {
@@ -178,7 +175,7 @@ app.get('/api/firmware/download/:filename', (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log('');
   console.log('🚀 ========================================');
   console.log('🚀  Firmware Backend Server Started!');
@@ -188,4 +185,4 @@ app.listen(PORT, () => {
   console.log(`📋 Database: http://localhost:${PORT}/api/firmware/database`);
   console.log('🚀 ========================================');
   console.log('');
-});
+}); 
