@@ -73,6 +73,22 @@ const firmwareDatabase = {
   ]
 };
 
+// Root endpoint - welcome message
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Firmware Backend API',
+    version: '1.0.0',
+    status: 'running',
+    endpoints: {
+      health: '/api/health',
+      database: '/api/firmware/database',
+      checkUpdate: 'POST /api/firmware/check-update',
+      download: '/api/firmware/download/:filename'
+    }
+  });
+});
+
+
 // API Endpoints
 
 // 1. Health check
